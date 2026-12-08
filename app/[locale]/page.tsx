@@ -27,9 +27,9 @@ const ResearchSection = dynamic(() => import('@/components/Research/ResearchSect
   loading: () => <div className="text-center py-8 text-gray-400">Loading Research...</div>
 })
 
-const Certifications = dynamic(() => import('@/components/Certifications/Certifications'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Certifications...</div>
-})
+// const Certifications = dynamic(() => import('@/components/Certifications/Certifications'), {
+//   loading: () => <div className="text-center py-8 text-gray-400">Loading Certifications...</div>
+// })
 
 const Skills = dynamic(() => import('@/components/Skills/Skills'), {
   loading: () => <div className="text-center py-8 text-gray-400">Loading Skills...</div>
@@ -82,7 +82,7 @@ export default async function LocaleHomePage({ params }: Props) {
       <Carriers />
       <Education />
       <BlogSection posts={posts} />
-      <Certifications />
+      {/* <Certifications /> */}
       <Skills />
     </Layout>
   )

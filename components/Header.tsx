@@ -65,7 +65,7 @@ export default function Header() {
         { id: 'works', label: t('works') },
         { id: 'carriers', label: t('carriers') },
         { id: 'education', label: t('education') },
-        { id: 'certifications', label: t('certifications') },
+        // { id: 'certifications', label: t('certifications') },
         { id: 'skills', label: t('skills') },
       ],
     },
