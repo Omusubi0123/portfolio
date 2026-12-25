@@ -51,7 +51,7 @@ const InterestItem: React.FC<InterestItemProps> = ({
         whileTap={{ scale: 0.95 }}
       >
         {icon}
-        <span className="shine-pink-text">{name}</span>
+        <span className="shine-silver-text">{name}</span>
       </motion.div>
       <AnimatePresence>
         {description && ((isMobile && isActive) || (!isMobile && isHovered)) && (

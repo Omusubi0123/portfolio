@@ -32,7 +32,7 @@ const ProfileImage: React.FC = () => {
 
     {/* 名前のグラデーション */}
     <motion.h1
-      className="self-center whitespace-nowrap text-[clamp(1.5rem,7vw,2.125rem)] font-semibold tracking-tight md:mt-2 md:text-[clamp(1.875rem,4vw,3rem)] bg-clip-text text-transparent bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855]"
+      className={`${locale === "en" ? "row-span-2 " : ""}self-center whitespace-nowrap text-[clamp(1.5rem,7vw,2.125rem)] font-semibold tracking-tight md:mt-2 md:text-[clamp(1.875rem,4vw,3rem)] bg-clip-text text-transparent bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855]`}
       style={{ fontFamily: nameFont }}
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}

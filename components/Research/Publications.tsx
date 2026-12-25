@@ -47,12 +47,12 @@ const PublicationCard: React.FC<{ pub: Publication; index: number; onClick: () =
         className="h-full bg-black/20 backdrop-blur-sm rounded-lg p-2 md:p-2.5 border border-gray-500/50 hover:border-gray-400/70 transition-all duration-300 hover:bg-black/30 cursor-pointer transform hover:scale-[1.01]"
         onClick={onClick}
       >
-        <div className="flex h-full gap-2 sm:gap-2.5">
+        <div className="flex h-full flex-col gap-2 sm:flex-row sm:gap-2.5">
           {pub.thumbnail && (
             <button
               type="button"
               onClick={(event) => { event.stopPropagation(); onImageClick() }}
-              className="relative w-[30%] shrink-0 cursor-zoom-in overflow-hidden rounded-lg border border-gray-600/50 bg-black/30 sm:w-1/3 sm:max-w-[15.5rem]"
+              className="relative aspect-[16/10] w-full shrink-0 cursor-zoom-in overflow-hidden rounded-lg border border-gray-600/50 bg-black/30 sm:aspect-auto sm:w-1/3 sm:max-w-[15.5rem]"
               aria-label={`Enlarge thumbnail for ${pub.title}`}
             >
               <img src={pub.thumbnail} alt={pub.title} className="absolute inset-0 h-full w-full object-cover" />

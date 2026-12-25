@@ -78,7 +78,7 @@ const About: React.FC = () => {
         </motion.div>
         <motion.div lang="en" variants={itemVariants} style={{ fontFamily: 'Georgia, "Yu Mincho", serif' }} className="space-y-1 rounded-lg border-l-2 border-[#FFBF00] bg-white/10 px-2.5 py-2 text-sm leading-snug text-slate-100 max-[359px]:text-[13px] md:col-span-2 md:space-y-2 md:px-5 md:py-4 md:text-base md:leading-relaxed">
           <p>
-            I study the <strong className="font-bold shine-pink-text">anthropomorphic gap</strong>—the distance between how human-like LLMs appear and how human-like they actually are—through the lens of mechanistic interpretability. In particular, I focus on persona, emotion, and metacognition from an AI safety perspective.
+            To address the urgent challenge of human-AI coexistence, I study the <strong className="font-bold shine-pink-text">anthropomorphic gap</strong>—the distance between how human-like LLMs appear and how human-like they actually are—through the lens of mechanistic interpretability. In particular, I focus on persona, emotion, and metacognition from an AI safety perspective.
           </p>
         </motion.div>
       </motion.div>
