@@ -11,10 +11,10 @@ const ProfileImage: React.FC = () => {
     initial={{ opacity: 0, scale: 0.5 }}
     animate={{ opacity: 1, scale: 1 }}
     transition={{ duration: 0.5 }}
-    className="relative group flex flex-col items-center mt-20"
+    className="relative group grid grid-cols-[auto_1fr] items-center gap-x-3 text-center md:flex md:flex-col"
   >
     {/* 背景色と枠線用の div */}
-    <div className="relative p-2 rounded-full bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855] transform transition-transform duration-300 hover:scale-105">
+    <div className="relative row-span-2 p-1.5 md:p-2 rounded-full bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855] transform transition-transform duration-300 hover:scale-105">
       <a
         href="https://github.com/Omusubi0123"
         target="_blank"
@@ -24,14 +24,14 @@ const ProfileImage: React.FC = () => {
         <img
           src="/profile_icon.png"
           alt="Icon"
-          className="w-40 h-40 md:w-60 md:h-60 rounded-full bg-white brightness-95 transition-filter duration-300 hover:brightness-100"
+          className="w-20 h-20 max-[359px]:size-16 md:w-32 md:h-32 lg:w-52 lg:h-52 rounded-full bg-white brightness-95 transition-filter duration-300 hover:brightness-100"
         />
       </a>
     </div>
 
     {/* 名前のグラデーション */}
     <motion.h1
-      className="text-4xl md:text-5xl font-bold mt-4 bg-clip-text text-transparent bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855]"
+      className="self-center text-2xl md:mt-2 md:text-3xl lg:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855]"
       style={{
         fontFamily: locale === "ja"
           ? '"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif'
@@ -45,7 +45,7 @@ const ProfileImage: React.FC = () => {
     </motion.h1>
     {locale === "ja" && (
       <motion.p
-        className="name-subtitle mt-1 text-sm md:text-base italic tracking-[0.28em]"
+        className="name-subtitle self-start md:self-center md:mt-1 text-xs md:text-base italic tracking-[0.28em]"
         style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 400 }}
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}

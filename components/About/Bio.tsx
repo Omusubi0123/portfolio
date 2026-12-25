@@ -38,12 +38,12 @@ const Bio: React.FC = () => {
           backgroundColor: "rgba(0, 0, 0, 0.5)",
           backdropFilter: "blur(4px)",
           borderRadius: "8px",
-          padding: "32px",
+          padding: { xs: "8px", md: "12px" },
           boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.5)",
         }}
       >
         <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"
+          className="grid grid-cols-2 gap-2 md:gap-3 items-stretch"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
@@ -57,12 +57,12 @@ const Bio: React.FC = () => {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               >
-              <div className="bg-white/10 rounded-lg p-4 transition-all duration-300 group-hover:bg-white/20 h-full flex flex-col">
-                <div className="flex items-center mb-2">
-                  <span className="text-xl mr-3 text-[#FFBF00]">{item.icon}</span>
-                  <h2 className="text-xl font-semibold shine-pink-text">{t(`${item.labelKey}.label`)}</h2>
+              <div className="bg-white/10 rounded-lg p-2 md:p-3 transition-all duration-300 group-hover:bg-white/20 h-full flex flex-col">
+                <div className="flex items-center mb-1">
+                  <span className="mr-2 shrink-0 text-base md:text-xl text-[#FFBF00]">{item.icon}</span>
+                  <h2 className="text-sm max-[359px]:text-xs md:text-lg font-semibold shine-pink-text">{t(`${item.labelKey}.label`)}</h2>
                 </div>
-                <p className="ios-white whitespace-pre-line">{t(`${item.contentKey}.content`)}</p>
+                <p className="ios-white whitespace-pre-line break-words text-sm max-[359px]:text-xs md:text-base">{t(`${item.contentKey}.content`)}</p>
               </div>
               <AnimatePresence>
                 {hoveredItem === item.labelKey && (

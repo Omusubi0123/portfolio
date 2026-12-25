@@ -23,16 +23,16 @@ const Education = dynamic(() => import('@/components/Research/Education'), {
   loading: () => <div className="text-center py-8 text-gray-400">Loading Education...</div>
 })
 
-const ResearchSection = dynamic(() => import('@/components/Research/ResearchSection'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Research...</div>
+const Publications = dynamic(() => import('@/components/Research/Publications'), {
+  loading: () => <div className="text-center py-8 text-gray-400">Loading Publications...</div>
 })
 
-// const Certifications = dynamic(() => import('@/components/Certifications/Certifications'), {
-//   loading: () => <div className="text-center py-8 text-gray-400">Loading Certifications...</div>
-// })
+const Awards = dynamic(() => import('@/components/Research/Awards'), {
+  loading: () => <div className="text-center py-8 text-gray-400">Loading Awards...</div>
+})
 
-const Skills = dynamic(() => import('@/components/Skills/Skills'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Skills...</div>
+const Presentations = dynamic(() => import('@/components/Research/Presentations'), {
+  loading: () => <div className="text-center py-8 text-gray-400">Loading Presentations...</div>
 })
 
 type Props = {
@@ -77,13 +77,13 @@ export default async function LocaleHomePage({ params }: Props) {
   return (
     <Layout header={<Header />}>
       <About />
-      <ResearchSection />
-      <Works />
+      <Publications />
       <Carriers />
       <Education />
+      <Awards />
+      <Works />
       <BlogSection posts={posts} />
-      {/* <Certifications /> */}
-      <Skills />
+      <Presentations />
     </Layout>
   )
 }

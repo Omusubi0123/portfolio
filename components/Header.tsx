@@ -28,6 +28,7 @@ interface NavItem {
 
 export default function Header() {
   const t = useTranslations('nav')
+  const tSection = useTranslations('section')
   const tResearch = useTranslations('research')
   const tCommon = useTranslations('common')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -41,17 +42,14 @@ export default function Header() {
   const locale = getLocaleFromPathname(pathname)
   const isHomePage = pathname === `/${locale}` || pathname === `/${locale}/`
   const isBlogPage = pathname.startsWith(`/${locale}/blog`)
-  const isResearchPage = pathname.startsWith(`/${locale}/research`)
 
   const homeHref = `/${locale}/`
   const blogHref = `/${locale}/blog`
-  const researchHref = `/${locale}/research`
   const cvHref = '/cv.pdf'
 
   const isActiveNav = (navId: string) => {
     if (navId === 'home') return isHomePage
     if (navId === 'blog') return isBlogPage
-    if (navId === 'research') return isResearchPage
     return false
   }
 
@@ -62,11 +60,13 @@ export default function Header() {
       href: homeHref,
       subItems: [
         { id: 'about', label: t('about') },
-        { id: 'works', label: t('works') },
-        { id: 'carriers', label: t('carriers') },
+        { id: 'publications', label: tResearch('publications') },
+        { id: 'carriers', label: tSection('careerJourney') },
         { id: 'education', label: t('education') },
-        // { id: 'certifications', label: t('certifications') },
-        { id: 'skills', label: t('skills') },
+        { id: 'awards', label: tResearch('awards') },
+        { id: 'works', label: tSection('myWorks') },
+        { id: 'blog', label: tSection('recentBlogPosts') },
+        { id: 'presentations', label: tResearch('presentations') },
       ],
     },
     {
@@ -74,17 +74,6 @@ export default function Header() {
       label: t('blog'),
       href: blogHref,
       subItems: [],
-    },
-    {
-      id: 'research',
-      label: t('research'),
-      href: researchHref,
-      subItems: [
-        { id: 'publications', label: tResearch('publications') },
-        { id: 'awards', label: tResearch('awards') },
-        { id: 'education', label: tResearch('education') },
-        { id: 'presentations', label: tResearch('presentations') },
-      ],
     },
   ]
 
@@ -123,18 +112,6 @@ export default function Header() {
   const handleMouseLeave = useCallback(() => {
     hoverTimeoutRef.current = setTimeout(() => setHoveredNav(null), 150)
   }, [])
-
-  const isOnTargetPage = (navId: string) => {
-    if (navId === 'home') return isHomePage
-    if (navId === 'research') return isResearchPage
-    return false
-  }
-
-  const getSubItemHref = (navItem: NavItem, subItem: NavSubItem) => {
-    if (navItem.id === 'home') return `/${locale}/#${subItem.id}`
-    if (navItem.id === 'research') return `/${locale}/research#${subItem.id}`
-    return navItem.href
-  }
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
 
@@ -181,7 +158,7 @@ export default function Header() {
                   <ul className="bg-black/80 backdrop-blur-md rounded-lg py-2 px-1 min-w-[160px] border border-gray-600/50 shadow-xl">
                     {item.subItems.map((sub) => (
                       <li key={sub.id}>
-                        {isOnTargetPage(item.id) ? (
+                        {isHomePage ? (
                           <Link
                             to={sub.id}
                             smooth={true}
@@ -194,7 +171,7 @@ export default function Header() {
                           </Link>
                         ) : (
                           <NextLink
-                            href={getSubItemHref(item, sub)}
+                            href={`${homeHref}#${sub.id}`}
                             className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded transition-colors"
                             onClick={() => setHoveredNav(null)}
                           >
@@ -241,35 +218,40 @@ export default function Header() {
 
       {/* Mobile menu */}
       {isMenuOpen && (
-        <div ref={menuRef} className="md:hidden fixed top-16 right-0 w-56 bg-black/90 backdrop-blur-md rounded-bl-lg shadow-lg border border-gray-700/50">
+        <div ref={menuRef} className="md:hidden fixed top-16 right-0 max-h-[calc(100dvh-4rem)] w-56 overflow-y-auto bg-black/90 backdrop-blur-md rounded-bl-lg shadow-lg border border-gray-700/50">
           <ul className="py-2">
             {navItems.map((item) => (
               <li key={item.id}>
                 {item.subItems.length > 0 ? (
                   <>
-                    <button
-                      onClick={() => setExpandedMobileNav(expandedMobileNav === item.id ? null : item.id)}
-                      className="w-full px-4 py-2 text-lg shine-silver-text transition cursor-pointer flex items-center justify-between"
-                    >
+                    <div className="flex items-stretch">
                       <NextLink
                         href={item.href}
-                        onClick={(e) => { e.stopPropagation(); setIsMenuOpen(false) }}
-                        className="shine-silver-text"
+                        onClick={() => setIsMenuOpen(false)}
+                        className="flex-1 py-2 pl-4 text-lg shine-silver-text"
                       >
                         {item.label}
                       </NextLink>
-                      <svg
-                        className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${expandedMobileNav === item.id ? 'rotate-180' : ''}`}
-                        fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                      <button
+                        type="button"
+                        aria-label={item.label}
+                        aria-expanded={expandedMobileNav === item.id}
+                        onClick={() => setExpandedMobileNav(expandedMobileNav === item.id ? null : item.id)}
+                        className="px-4"
                       >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                      </svg>
-                    </button>
+                        <svg
+                          className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${expandedMobileNav === item.id ? 'rotate-180' : ''}`}
+                          fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+                    </div>
                     {expandedMobileNav === item.id && (
                       <ul className="bg-white/5 mx-2 rounded-lg mb-1">
                         {item.subItems.map((sub) => (
                           <li key={sub.id}>
-                            {isOnTargetPage(item.id) ? (
+                            {isHomePage ? (
                               <Link
                                 to={sub.id}
                                 smooth={true}
@@ -282,7 +264,7 @@ export default function Header() {
                               </Link>
                             ) : (
                               <NextLink
-                                href={getSubItemHref(item, sub)}
+                                href={`${homeHref}#${sub.id}`}
                                 className="block px-6 py-2 text-sm text-gray-400 hover:text-white transition-colors"
                                 onClick={() => { setIsMenuOpen(false); setExpandedMobileNav(null) }}
                               >

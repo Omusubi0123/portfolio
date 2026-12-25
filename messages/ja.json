@@ -10,7 +10,7 @@
   },
   "nav": {
     "home": "Home",
-    "about": "About",
+    "about": "プロフィール",
     "works": "Works",
     "blog": "Blog",
     "carriers": "Carriers",
@@ -41,7 +41,11 @@
     "from": { "label": "From", "content": "Saitama, Japan" },
     "current": { "label": "Current", "content": "UTokyo IST M1" },
     "major": { "label": "Major", "content": "Computer Science and Electronics" },
-    "quote": { "label": "Favorite Quote", "content": "The rise and fall of fortunes is inevitable." }
+    "quote": { "label": "Favorite Quote", "content": "The rise and fall of fortunes is inevitable." },
+    "researchInterests": {
+      "overview": "大規模言語モデル（LLM）がどれほど人間らしく見えるかと、実際にどれほど人間に近いかの隔たりである「擬人化ギャップ」を、メカニスティック解釈可能性の観点から研究しています。",
+      "focus": "特に、AI安全性の観点から、ペルソナ、感情、メタ認知に焦点を当てています。"
+    }
   },
   "carriers": {
     "present": "現在",
@@ -50,9 +54,8 @@
     "at": " at "
   },
   "interests": {
-    "aiResearcher": { "name": "AI Researcher", "description": "研究好きかもしれん..." },
-    "backendEngineer": { "name": "Backend Engineer", "description": "APIやDBの開発楽しい 個人開発では結構使うが実務は少しだけ" },
-    "researchDev": { "name": "Research & Development", "description": "研究分野はMechanistic Interpretability D進は悩み中…" }
+    "mechanisticInterpretability": { "name": "Mechanistic Interpretability", "description": "" },
+    "aiSafety": { "name": "AI Safety", "description": "" }
   },
   "certifications": {
     "ap": { "title": "応用情報技術者", "date": "2023年4月取得" },

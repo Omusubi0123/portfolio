@@ -10,7 +10,7 @@
   },
   "nav": {
     "home": "Home",
-    "about": "About",
+    "about": "Bio",
     "works": "Works",
     "blog": "Blog",
     "carriers": "Carriers",
@@ -41,7 +41,11 @@
     "from": { "label": "From", "content": "Saitama, Japan" },
     "current": { "label": "Current", "content": "UTokyo IST M1" },
     "major": { "label": "Major", "content": "Computer Science and Electronics" },
-    "quote": { "label": "Favorite Quote", "content": "The rise and fall of fortunes is inevitable." }
+    "quote": { "label": "Favorite Quote", "content": "The rise and fall of fortunes is inevitable." },
+    "researchInterests": {
+      "overview": "I study the anthropomorphism gap—the distance between how human-like LLMs appear and how human-like they actually are—through the lens of mechanistic interpretability.",
+      "focus": "In particular, I focus on persona, emotion, and metacognition from an AI safety perspective."
+    }
   },
   "carriers": {
     "present": "Present",
@@ -50,9 +54,8 @@
     "at": " at "
   },
   "interests": {
-    "aiResearcher": { "name": "AI Researcher", "description": "I enjoy model development. The field evolves so fast that I sometimes worry about making it a career…" },
-    "backendEngineer": { "name": "Backend Engineer", "description": "I enjoy API and DB development. I use it a lot for personal projects but only a bit at work. I want to build more expertise…" },
-    "researchDev": { "name": "Research & Development", "description": "I like R&D. My research area is Mechanistic Interpretability. Still thinking about a PhD…" }
+    "mechanisticInterpretability": { "name": "Mechanistic Interpretability", "description": "" },
+    "aiSafety": { "name": "AI Safety", "description": "" }
   },
   "certifications": {
     "ap": { "title": "Applied Information Technology Engineer", "date": "Apr 2023" },

@@ -3,7 +3,7 @@
 import type React from "react";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { SiHuggingface, SiFastapi, SiRobotframework } from "react-icons/si";
+import { FaSearch, FaShieldAlt } from "react-icons/fa";
 import { useTranslations } from "next-intl";
 
 interface InterestItemProps {
@@ -46,7 +46,7 @@ const InterestItem: React.FC<InterestItemProps> = ({
       ref={observerRef} // IntersectionObserver 用
     >
       <motion.div
-        className="flex items-center space-x-2 bg-white/10 rounded-full px-4 py-2 cursor-pointer"
+        className={`flex items-center space-x-2 rounded-full bg-white/10 px-3 py-1.5 text-sm max-[359px]:px-2 max-[359px]:text-xs md:text-base ${description ? "cursor-pointer" : ""}`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
@@ -54,7 +54,7 @@ const InterestItem: React.FC<InterestItemProps> = ({
         <span>{name}</span>
       </motion.div>
       <AnimatePresence>
-        {((isMobile && isActive) || (!isMobile && isHovered)) && (
+        {description && ((isMobile && isActive) || (!isMobile && isHovered)) && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -72,11 +72,10 @@ const InterestItem: React.FC<InterestItemProps> = ({
   );
 };
 
-const interestKeys = ['aiResearcher', 'backendEngineer', 'researchDev'] as const
+const interestKeys = ['mechanisticInterpretability', 'aiSafety'] as const
 const icons = [
-  <SiHuggingface className="text-2xl text-red-600" key="ai" />,
-  <SiFastapi className="text-2xl text-blue-600" key="be" />,
-  <SiRobotframework className="text-2xl text-green-600" key="rd" />,
+  <FaSearch className="text-[#FFBF00]" key="interpretability" />,
+  <FaShieldAlt className="text-[#FFBF00]" key="safety" />,
 ]
 
 const Interests: React.FC = () => {
@@ -144,7 +143,7 @@ const Interests: React.FC = () => {
 
   return (
     <motion.div
-      className="flex flex-wrap gap-4 justify-center"
+      className="flex flex-wrap gap-2 justify-center"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.5 }}
