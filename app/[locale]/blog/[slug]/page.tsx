@@ -1,23 +1,12 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import dynamic from 'next/dynamic'
 import Layout from '@/components/Layout'
 import Header from '@/components/Header'
 import { getBlogPost, getBlogPostMetadata } from '@/lib/blog'
 import { generateBlogPostLD } from '@/lib/structured-data'
 import { getSiteConfig, createBlogPostUrl } from '@/lib/config'
 import { isValidLocale, type Locale } from '@/lib/i18n'
-
-const BlogPost = dynamic(() => import('@/components/Blog/BlogPost'), {
-  loading: () => (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 min-h-screen py-20">
-      <div className="text-center py-20">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-400 mx-auto mb-4" />
-        <p className="text-gray-400">Loading article...</p>
-      </div>
-    </div>
-  )
-})
+import BlogPost from '@/components/Blog/BlogPost'
 
 type Props = {
   params: Promise<{ locale: string; slug: string }>

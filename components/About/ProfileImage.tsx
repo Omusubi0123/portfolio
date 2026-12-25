@@ -4,6 +4,7 @@ import { useLocale } from "next-intl";
 
 const ProfileImage: React.FC = () => {
   const locale = useLocale()
+  const nameFont = '"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Times New Roman", serif'
   const displayName = locale === "ja" ? "井澤慶広" : "yoshihiro izawa"
 
   return (
@@ -31,12 +32,8 @@ const ProfileImage: React.FC = () => {
 
     {/* 名前のグラデーション */}
     <motion.h1
-      className="self-center text-2xl md:mt-2 md:text-3xl lg:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855]"
-      style={{
-        fontFamily: locale === "ja"
-          ? '"Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif'
-          : "Georgia, 'Caveat', cursive",
-      }}
+      className="self-center whitespace-nowrap text-[clamp(1.5rem,7vw,2.125rem)] font-semibold tracking-tight md:mt-2 md:text-[clamp(1.875rem,4vw,3rem)] bg-clip-text text-transparent bg-gradient-to-r from-[#B39855] via-[#E0E0E0] to-[#B39855]"
+      style={{ fontFamily: nameFont }}
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
@@ -45,8 +42,8 @@ const ProfileImage: React.FC = () => {
     </motion.h1>
     {locale === "ja" && (
       <motion.p
-        className="name-subtitle self-start md:self-center md:mt-1 text-xs md:text-base italic tracking-[0.28em]"
-        style={{ fontFamily: 'Georgia, "Times New Roman", serif', fontWeight: 400 }}
+        className="name-subtitle self-start whitespace-nowrap md:self-center md:mt-1 text-xs md:text-base italic tracking-[0.28em]"
+        style={{ fontFamily: nameFont, fontWeight: 400 }}
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay: 0.15 }}

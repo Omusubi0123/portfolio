@@ -60,13 +60,14 @@ const BlogSection: React.FC<BlogSectionProps> = ({ posts }) => {
     <Section
       id="blog"
       title={t('recentBlogPosts')}
-      className="bg-transparent py-16"
+      className="bg-transparent py-5 md:py-6"
+      minHeight="auto"
       titleColor="shine-purple-text"
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
+      <div className="container mx-auto px-4 max-w-4xl">
         <motion.div
           ref={ref}
-          className="space-y-4"
+          className="space-y-2"
           variants={containerVariants}
           initial="hidden"
           animate={controls}
@@ -78,13 +79,25 @@ const BlogSection: React.FC<BlogSectionProps> = ({ posts }) => {
                 className="block group hover:no-underline"
 
               >
-                <article className="bg-black/20 backdrop-blur-sm rounded-lg p-4 md:p-4 border border-gray-500/50 hover:border-gray-400/70 transition-all duration-300 hover:bg-black/30 transform hover:scale-105">
-                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                    <div className="flex-grow">
+                <article className="bg-black/20 backdrop-blur-sm rounded-lg p-2.5 md:p-3 border border-gray-500/50 hover:border-gray-400/70 transition-all duration-300 hover:bg-black/30 transform hover:scale-105">
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    {post.thumbnail && (
+                      <div className="w-full shrink-0 sm:w-40 lg:w-44">
+                        <div className="aspect-[16/10] overflow-hidden rounded-lg border border-gray-600/50 bg-black/30">
+                          <img
+                            src={post.thumbnail}
+                            alt={post.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
+                          />
+                        </div>
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-grow">
                       <h3 className="text-lg md:text-xl font-bold shine-gold-text mb-2 group-hover:shine-silver-text transition-all duration-300">
                         {post.title}
                       </h3>
-                      <p className="text-gray-300 text-sm md:text-base line-clamp-2 mb-3">
+                      <p className="text-gray-300 text-sm md:text-base line-clamp-2 mb-1">
                         {post.summary}
                       </p>
                       <div className="flex flex-wrap items-center gap-3 text-sm text-gray-400">
@@ -112,16 +125,6 @@ const BlogSection: React.FC<BlogSectionProps> = ({ posts }) => {
                         </div>
                       </div>
                     </div>
-                    {post.thumbnail && (
-                      <div className="w-full md:w-36 md:h-24 rounded-lg overflow-hidden flex-shrink-0">
-                        <img
-                          src={post.thumbnail}
-                          alt={post.title}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-                        />
-                      </div>
-                    )}
                   </div>
                 </article>
               </Link>
@@ -131,7 +134,7 @@ const BlogSection: React.FC<BlogSectionProps> = ({ posts }) => {
 
         {/* ブログ一覧への誘導 */}
         <motion.div
-          className="text-center mt-6"
+          className="text-center mt-3"
           variants={itemVariants}
           initial="hidden"
           animate={controls}

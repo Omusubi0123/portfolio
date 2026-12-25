@@ -1,7 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef, useCallback } from "react"
-import { Link } from "react-scroll"
+import { useState, useEffect, useRef } from "react"
 import { usePathname } from 'next/navigation'
 import NextLink from 'next/link'
 import { useTranslations } from 'next-intl'
@@ -14,67 +13,26 @@ function getLocaleFromPathname(pathname: string): Locale {
   return isValidLocale(segment) ? segment : 'ja'
 }
 
-interface NavSubItem {
-  id: string
-  label: string
-}
-
-interface NavItem {
-  id: string
-  label: string
-  href: string
-  subItems: NavSubItem[]
-}
-
 export default function Header() {
   const t = useTranslations('nav')
-  const tSection = useTranslations('section')
   const tResearch = useTranslations('research')
   const tCommon = useTranslations('common')
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isVisible, setIsVisible] = useState(true)
-  const [hoveredNav, setHoveredNav] = useState<string | null>(null)
-  const [expandedMobileNav, setExpandedMobileNav] = useState<string | null>(null)
   const headerRef = useRef<HTMLDivElement>(null)
   const menuRef = useRef<HTMLDivElement>(null)
-  const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const pathname = usePathname()
   const locale = getLocaleFromPathname(pathname)
-  const isHomePage = pathname === `/${locale}` || pathname === `/${locale}/`
   const isBlogPage = pathname.startsWith(`/${locale}/blog`)
 
   const homeHref = `/${locale}/`
   const blogHref = `/${locale}/blog`
   const cvHref = '/cv.pdf'
 
-  const isActiveNav = (navId: string) => {
-    if (navId === 'home') return isHomePage
-    if (navId === 'blog') return isBlogPage
-    return false
-  }
-
-  const navItems: NavItem[] = [
-    {
-      id: 'home',
-      label: t('home'),
-      href: homeHref,
-      subItems: [
-        { id: 'about', label: t('about') },
-        { id: 'publications', label: tResearch('publications') },
-        { id: 'carriers', label: tSection('careerJourney') },
-        { id: 'education', label: t('education') },
-        { id: 'awards', label: tResearch('awards') },
-        { id: 'works', label: tSection('myWorks') },
-        { id: 'blog', label: tSection('recentBlogPosts') },
-        { id: 'presentations', label: tResearch('presentations') },
-      ],
-    },
-    {
-      id: 'blog',
-      label: t('blog'),
-      href: blogHref,
-      subItems: [],
-    },
+  const navItems = [
+    { label: tResearch('publications'), href: `${homeHref}#publications` },
+    { label: tResearch('presentations'), href: `${homeHref}#presentations` },
+    { label: t('blog'), href: blogHref },
   ]
 
   useEffect(() => {
@@ -104,15 +62,6 @@ export default function Header() {
     return () => document.removeEventListener("mousedown", handleClickOutside)
   }, [])
 
-  const handleMouseEnter = useCallback((navId: string) => {
-    if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
-    setHoveredNav(navId)
-  }, [])
-
-  const handleMouseLeave = useCallback(() => {
-    hoverTimeoutRef.current = setTimeout(() => setHoveredNav(null), 150)
-  }, [])
-
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
 
   return (
@@ -123,11 +72,11 @@ export default function Header() {
       }`}
     >
       <nav className="max-w-screen-lg mx-auto flex justify-between items-center px-4 sm:px-10 lg:px-20 py-4 h-16 md:h-12 backdrop-blur-sm bg-black/60 rounded-lg">
-        <NextLink href={homeHref} className="text-xl md:text-2xl font-bold shine-gold-text">
+        <NextLink href={homeHref} onClick={() => setIsMenuOpen(false)} className="text-xl md:text-2xl font-bold shine-gold-text">
           {tCommon('siteName')}
         </NextLink>
 
-        <button className="md:hidden" onClick={toggleMenu} aria-label="Menu">
+        <button className="md:hidden" onClick={toggleMenu} aria-label="Menu" aria-expanded={isMenuOpen}>
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
           </svg>
@@ -136,53 +85,13 @@ export default function Header() {
         {/* Desktop nav */}
         <ul className="hidden md:flex md:items-center md:space-x-2">
           {navItems.map((item) => (
-            <li
-              key={item.id}
-              className="relative"
-              onMouseEnter={() => handleMouseEnter(item.id)}
-              onMouseLeave={handleMouseLeave}
-            >
+            <li key={item.href}>
               <NextLink
                 href={item.href}
-                className={`w-[90px] text-center text-lg md:text-xl cursor-pointer inline-flex items-center justify-center px-2 py-1 ${
-                  isActiveNav(item.id)
-                    ? 'shine-gold-text font-medium'
-                    : 'shine-silver-text-menu'
-                }`}
+                className={`inline-flex whitespace-nowrap px-2 py-1 text-base lg:text-lg ${item.href === blogHref && isBlogPage ? 'shine-gold-text font-medium' : 'shine-silver-text-menu'}`}
               >
                 {item.label}
               </NextLink>
-
-              {hoveredNav === item.id && item.subItems.length > 0 && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50">
-                  <ul className="bg-black/80 backdrop-blur-md rounded-lg py-2 px-1 min-w-[160px] border border-gray-600/50 shadow-xl">
-                    {item.subItems.map((sub) => (
-                      <li key={sub.id}>
-                        {isHomePage ? (
-                          <Link
-                            to={sub.id}
-                            smooth={true}
-                            duration={500}
-                            offset={-60}
-                            className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded cursor-pointer transition-colors"
-                            onClick={() => setHoveredNav(null)}
-                          >
-                            {sub.label}
-                          </Link>
-                        ) : (
-                          <NextLink
-                            href={`${homeHref}#${sub.id}`}
-                            className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-white/10 rounded transition-colors"
-                            onClick={() => setHoveredNav(null)}
-                          >
-                            {sub.label}
-                          </NextLink>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
             </li>
           ))}
           <li className="border-l border-gray-500 pl-3 ml-2">
@@ -221,70 +130,14 @@ export default function Header() {
         <div ref={menuRef} className="md:hidden fixed top-16 right-0 max-h-[calc(100dvh-4rem)] w-56 overflow-y-auto bg-black/90 backdrop-blur-md rounded-bl-lg shadow-lg border border-gray-700/50">
           <ul className="py-2">
             {navItems.map((item) => (
-              <li key={item.id}>
-                {item.subItems.length > 0 ? (
-                  <>
-                    <div className="flex items-stretch">
-                      <NextLink
-                        href={item.href}
-                        onClick={() => setIsMenuOpen(false)}
-                        className="flex-1 py-2 pl-4 text-lg shine-silver-text"
-                      >
-                        {item.label}
-                      </NextLink>
-                      <button
-                        type="button"
-                        aria-label={item.label}
-                        aria-expanded={expandedMobileNav === item.id}
-                        onClick={() => setExpandedMobileNav(expandedMobileNav === item.id ? null : item.id)}
-                        className="px-4"
-                      >
-                        <svg
-                          className={`w-4 h-4 text-gray-400 transition-transform duration-200 ${expandedMobileNav === item.id ? 'rotate-180' : ''}`}
-                          fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                        >
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                        </svg>
-                      </button>
-                    </div>
-                    {expandedMobileNav === item.id && (
-                      <ul className="bg-white/5 mx-2 rounded-lg mb-1">
-                        {item.subItems.map((sub) => (
-                          <li key={sub.id}>
-                            {isHomePage ? (
-                              <Link
-                                to={sub.id}
-                                smooth={true}
-                                duration={500}
-                                offset={-60}
-                                className="block px-6 py-2 text-sm text-gray-400 hover:text-white transition-colors cursor-pointer"
-                                onClick={() => { setIsMenuOpen(false); setExpandedMobileNav(null) }}
-                              >
-                                {sub.label}
-                              </Link>
-                            ) : (
-                              <NextLink
-                                href={`${homeHref}#${sub.id}`}
-                                className="block px-6 py-2 text-sm text-gray-400 hover:text-white transition-colors"
-                                onClick={() => { setIsMenuOpen(false); setExpandedMobileNav(null) }}
-                              >
-                                {sub.label}
-                              </NextLink>
-                            )}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </>
-                ) : (
-                  <NextLink
-                    href={item.href}
-                    className="block px-4 py-2 text-lg shine-silver-text transition cursor-pointer"
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.label}
-                  </NextLink>
-                )}
+              <li key={item.href}>
+                <NextLink
+                  href={item.href}
+                  className="block px-4 py-2 text-lg shine-silver-text"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item.label}
+                </NextLink>
               </li>
             ))}
             <li className="px-4 py-2 border-t border-gray-600 mt-2">

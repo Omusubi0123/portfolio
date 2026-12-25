@@ -34,20 +34,21 @@ const Education: React.FC = () => {
     <Section
       id="education"
       title={t('education')}
-      className="bg-transparent py-16"
+      className="bg-transparent py-5 md:py-6"
+      minHeight="auto"
       titleColor="shine-gold-text"
     >
-      <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-4xl px-4">
         <motion.div ref={ref} animate={controls} initial="hidden" variants={variants} className="relative border-l border-gray-600/80">
           {education.map((edu) => (
             <motion.article
               key={edu.id}
-              className="relative mb-8 ml-6 rounded-lg border border-gray-600/60 bg-black/60 p-6 shadow-xl last:mb-0"
+              className="relative mb-2 ml-5 rounded-lg border border-gray-600/60 bg-black/60 p-2.5 md:p-3 shadow-xl last:mb-0"
             >
-              <div className="absolute -left-[2.05rem] top-7 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-gray-200">
+              <div className="absolute -left-[1.9rem] top-3 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-gray-200">
                 <FaGraduationCap className="h-3 w-3 text-gray-700" />
               </div>
-              <div className="min-w-0 space-y-3">
+              <div className="min-w-0 space-y-1">
                   <div>
                     {edu.institutionUrl ? (
                       <a

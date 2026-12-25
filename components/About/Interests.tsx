@@ -46,12 +46,12 @@ const InterestItem: React.FC<InterestItemProps> = ({
       ref={observerRef} // IntersectionObserver 用
     >
       <motion.div
-        className={`flex items-center space-x-2 rounded-full bg-white/10 px-3 py-1.5 text-sm max-[359px]:px-2 max-[359px]:text-xs md:text-base ${description ? "cursor-pointer" : ""}`}
+        className={`flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-sm font-bold text-[#FF66B2] max-[359px]:gap-1 max-[359px]:px-1.5 max-[359px]:text-xs md:text-base ${description ? "cursor-pointer" : ""}`}
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
         {icon}
-        <span>{name}</span>
+        <span className="shine-pink-text">{name}</span>
       </motion.div>
       <AnimatePresence>
         {description && ((isMobile && isActive) || (!isMobile && isHovered)) && (
@@ -72,11 +72,10 @@ const InterestItem: React.FC<InterestItemProps> = ({
   );
 };
 
-const interestKeys = ['mechanisticInterpretability', 'aiSafety'] as const
-const icons = [
-  <FaSearch className="text-[#FFBF00]" key="interpretability" />,
-  <FaShieldAlt className="text-[#FFBF00]" key="safety" />,
-]
+const topics = [
+  { key: 'mechanisticInterpretability', icon: <FaSearch aria-hidden="true" /> },
+  { key: 'aiSafety', icon: <FaShieldAlt aria-hidden="true" /> },
+] as const
 
 const Interests: React.FC = () => {
   const t = useTranslations('interests');
@@ -84,8 +83,8 @@ const Interests: React.FC = () => {
   const [isMobile, setIsMobile] = useState(false);
   const observerRefs = useRef<(HTMLDivElement | null)[]>([]);
   const popupRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const interestsData = interestKeys.map((key, i) => ({
-    icon: icons[i],
+  const interestsData = topics.map(({ key, ...topic }) => ({
+    ...topic,
     name: t(`${key}.name`),
     description: t(`${key}.description`),
   }));
@@ -143,7 +142,7 @@ const Interests: React.FC = () => {
 
   return (
     <motion.div
-      className="flex flex-wrap gap-2 justify-center"
+      className="flex flex-wrap gap-2 justify-center max-[359px]:gap-1"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.5 }}

@@ -1,4 +1,3 @@
-import dynamic from 'next/dynamic'
 import type { Metadata } from 'next'
 import Layout from '@/components/Layout'
 import Header from '@/components/Header'
@@ -6,34 +5,13 @@ import About from '@/components/About/About'
 import { getBlogPostMetadata } from '@/lib/blog'
 import { createLocalePageUrl, getSiteConfig } from '@/lib/config'
 import { isValidLocale, type Locale } from '@/lib/i18n'
-
-const Works = dynamic(() => import('@/components/Works/Works'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Works...</div>
-})
-
-const Carriers = dynamic(() => import('@/components/Carriers/Carriers'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Career...</div>
-})
-
-const BlogSection = dynamic(() => import('@/components/Blog/BlogSection'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Blog...</div>
-})
-
-const Education = dynamic(() => import('@/components/Research/Education'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Education...</div>
-})
-
-const Publications = dynamic(() => import('@/components/Research/Publications'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Publications...</div>
-})
-
-const Awards = dynamic(() => import('@/components/Research/Awards'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Awards...</div>
-})
-
-const Presentations = dynamic(() => import('@/components/Research/Presentations'), {
-  loading: () => <div className="text-center py-8 text-gray-400">Loading Presentations...</div>
-})
+import Works from '@/components/Works/Works'
+import Carriers from '@/components/Carriers/Carriers'
+import BlogSection from '@/components/Blog/BlogSection'
+import Education from '@/components/Research/Education'
+import Publications from '@/components/Research/Publications'
+import Awards from '@/components/Research/Awards'
+import Presentations from '@/components/Research/Presentations'
 
 type Props = {
   params: Promise<{ locale: string }>

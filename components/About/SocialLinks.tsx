@@ -1,7 +1,7 @@
 import type React from "react"
 import { motion } from "framer-motion"
-// import { FaGithub, FaLinkedin } from "react-icons/fa"
 import { FaGithub, FaTwitter, FaLinkedin, FaInstagram } from "react-icons/fa"
+import { SiGooglescholar } from "react-icons/si"
 
 const SocialLinks: React.FC = () => (
   <motion.div
@@ -24,8 +24,17 @@ const SocialLinks: React.FC = () => (
     <a href="https://www.instagram.com/yoshi.i0777/" target="_blank" rel="noopener noreferrer" className="text-pink-700 hover:text-white transition-colors">
       <FaInstagram size={24} />
     </a>
-    <a href="https://www.linkedin.com/in/yoshihiro-izawa-104262343/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-white transition-colors">
+    <a href="https://www.linkedin.com/in/yoshihiro-izawa-104262343/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-white transition-colors">
       <FaLinkedin size={24} />
+    </a>
+    <a
+      href="https://scholar.google.com/citations?user=PamEtiIAAAAJ&hl=ja"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Google Scholar"
+      className="text-orange-600 hover:text-white transition-colors"
+    >
+      <SiGooglescholar size={24} aria-hidden="true" />
     </a>
   </motion.div>
 )

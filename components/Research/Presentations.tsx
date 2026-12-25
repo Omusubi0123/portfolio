@@ -32,7 +32,7 @@ const PresentationCard: React.FC<{ pres: Presentation; index: number }> = ({ pre
         href={pres.pdfUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative block overflow-hidden rounded-lg border border-gray-500/50 bg-black/20 p-4 backdrop-blur-sm transition-all duration-300 hover:scale-[1.01] hover:border-gray-400/70 hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/80 md:p-5"
+        className="group relative block overflow-hidden rounded-lg border border-gray-500/50 bg-black/20 p-2.5 backdrop-blur-sm transition-all duration-300 hover:scale-[1.01] hover:border-gray-400/70 hover:bg-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400/80 md:p-3"
         aria-label={`${pres.title} - ${t('viewPdf')}`}
         onMouseEnter={(event) => {
           const overlay = event.currentTarget.querySelector<HTMLElement>('[data-presentation-overlay]')
@@ -43,8 +43,8 @@ const PresentationCard: React.FC<{ pres: Presentation; index: number }> = ({ pre
           if (overlay) overlay.scrollTop = 0
         }}
       >
-        <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
-          <div className="w-full flex-shrink-0 sm:w-48 lg:w-56">
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <div className="w-full flex-shrink-0 sm:w-40 lg:w-44">
             <div className="aspect-[16/10] overflow-hidden rounded-lg border border-gray-600/50 bg-black/30">
               <img
                 src={pres.thumbnail}
@@ -55,7 +55,7 @@ const PresentationCard: React.FC<{ pres: Presentation; index: number }> = ({ pre
           </div>
 
           <div className="min-w-0 flex-grow">
-            <h3 className="mb-3 text-base font-bold leading-snug text-white md:text-lg">
+            <h3 className="mb-1 text-base font-bold leading-snug shine-silver-text md:text-lg">
               {pres.title}
             </h3>
 
@@ -84,10 +84,10 @@ const PresentationCard: React.FC<{ pres: Presentation; index: number }> = ({ pre
         {pres.description && (
           <div
             data-presentation-overlay
-            className="pointer-events-none absolute inset-0 flex max-h-full items-start overflow-y-auto overscroll-auto bg-black/85 p-5 opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-visible:pointer-events-auto group-focus-visible:opacity-100 md:p-8"
+            className="pointer-events-none absolute inset-0 flex max-h-full items-start overflow-y-auto overscroll-auto bg-black/85 px-3 pb-3 pt-1.5 opacity-0 transition-opacity duration-300 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-visible:pointer-events-auto group-focus-visible:opacity-100 md:px-4"
           >
             <div className="max-w-3xl">
-              <p className="mb-2 text-base font-bold leading-snug shine-gold-text md:text-lg">
+              <p className="mb-1 text-base font-bold leading-snug shine-silver-text md:text-lg">
                 {pres.title}
               </p>
               <p className="text-sm leading-relaxed text-gray-100 md:text-base">
@@ -110,12 +110,13 @@ const Presentations: React.FC = () => {
     <Section
       id="presentations"
       title={t('presentations')}
-      className="bg-transparent py-16"
+      className="bg-transparent py-5 md:py-6 scroll-mt-16"
+      minHeight="auto"
       titleColor="shine-gold-text"
     >
-      <div className="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto max-w-4xl px-4">
         {presentations.length > 0 ? (
-          <div className="space-y-6">
+          <div className="space-y-2">
             {presentations.map((pres, index) => (
               <PresentationCard key={pres.id} pres={pres} index={index} />
             ))}

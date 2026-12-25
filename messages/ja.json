@@ -39,13 +39,9 @@
   },
   "bio": {
     "from": { "label": "From", "content": "Saitama, Japan" },
-    "current": { "label": "Current", "content": "UTokyo IST M1" },
+    "current": { "label": "Current", "content": "The University of Tokyo M1" },
     "major": { "label": "Major", "content": "Computer Science and Electronics" },
-    "quote": { "label": "Favorite Quote", "content": "The rise and fall of fortunes is inevitable." },
-    "researchInterests": {
-      "overview": "大規模言語モデル（LLM）がどれほど人間らしく見えるかと、実際にどれほど人間に近いかの隔たりである「擬人化ギャップ」を、メカニスティック解釈可能性の観点から研究しています。",
-      "focus": "特に、AI安全性の観点から、ペルソナ、感情、メタ認知に焦点を当てています。"
-    }
+    "quote": { "label": "Favorite Quote", "content": "The rise and fall of fortunes is inevitable." }
   },
   "carriers": {
     "present": "現在",
